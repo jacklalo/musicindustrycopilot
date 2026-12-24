@@ -27,7 +27,6 @@
   body{font-family:var(--font);background:var(--background);color:var(--foreground);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
   .np-proto{display:flex;flex-direction:column;min-height:100vh}
   .np-proto > main#app{flex:1;display:flex;flex-direction:column}
-  .np-proto > footer.site{margin-top:auto;background:var(--footer);color:rgba(255,255,255,.7)}
   a{color:inherit}
   .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 
@@ -36,27 +35,6 @@
   .rv{opacity:0}
   .rv.in{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
   @media (prefers-reduced-motion: reduce){.rv{opacity:1}.rv.in{animation:none}}
-
-  /* ---------- Header ---------- */
-  header.site{position:sticky;top:0;z-index:60;height:64px;background:rgba(254,253,252,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  header.site .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .brand{display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;background:var(--ink);border-radius:9999px;padding:8px 14px;transition:transform .2s, box-shadow .2s}
-  .brand:hover{transform:translateY(-1px);box-shadow:0 10px 28px -12px rgba(0,0,0,.35)}
-  .brand .logo-mic{height:22px;width:auto;display:block}
-  .brand .sub{display:none}
-  nav.main{display:flex;gap:26px;align-items:center}
-  nav.main a{font-size:13.5px;font-weight:600;color:var(--muted-foreground);text-decoration:none;padding:7px 14px;border:1px solid transparent;border-radius:9999px;display:flex;align-items:center;gap:7px;transition:color .2s, border-color .2s, background .2s}
-  nav.main a:hover{color:var(--ink);background:var(--muted)}
-  nav.main a.active{color:var(--ink);border-color:var(--pop);background:rgba(200,16,46,.05)}
-  nav.main .count{background:var(--pop);color:#fff;font-size:10px;font-weight:700;border-radius:9999px;padding:1px 6px}
-  nav.main .p2{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--muted-foreground);border:1px solid var(--line);border-radius:9999px;padding:2px 7px}
-  .hdr-actions{display:flex;align-items:center;gap:12px}
-  .search-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9999px;padding:8px 14px;font-size:13px;color:#A9A7A3;background:var(--card);cursor:pointer;min-width:190px;transition:border-color .2s, box-shadow .2s}
-  .search-pill:hover{border-color:#cfcecb;box-shadow:0 6px 20px -12px rgba(0,0,0,.2)}
-  .search-pill kbd{margin-left:auto;font-family:var(--font);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--muted-foreground)}
-  .avatar-mc{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .18s, box-shadow .18s}
-  .avatar-mc:hover{transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
-  .avatar-mc.on{box-shadow:0 0 0 3px rgba(200,16,46,.18)}
 
   /* ---------- Menu profil ---------- */
   .prof{position:relative}
@@ -103,7 +81,7 @@
   .grid{display:grid;gap:18px}
   .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
   .g-main{grid-template-columns:1.9fr 1fr;align-items:start}
-  @media(max-width:960px){.g2,.g3,.g4,.g-main{grid-template-columns:1fr}}
+  @container mic-content (max-width:960px){.g2,.g3,.g4,.g-main{grid-template-columns:1fr}}
   .num-xl{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1}
   .num-lg{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1}
 
@@ -149,15 +127,14 @@
   .kpi .lab{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi .val{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
   .kpi .cmp{font-size:12.5px;font-weight:600}
-  @media(max-width:960px){.kpi-band{grid-template-columns:1fr 1fr}.kpi{padding:20px 24px}.kpi .val{font-size:26px}}
+  @container mic-content (max-width:960px){.kpi-band{grid-template-columns:1fr 1fr}.kpi{padding:20px 24px}.kpi .val{font-size:26px}}
   /* Bandeau KPI flottant : carte arrondie avec ombre, chevauchant le hero */
-  .kpi-float{max-width:1176px;margin:-44px auto 26px;border-radius:26px;border:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(11,11,11,.28),0 2px 6px rgba(11,11,11,.05);overflow:hidden;position:relative;z-index:3}
+  .kpi-float{width:min(1176px,calc(100% - 28px));margin:-44px auto 26px;border-radius:26px;border:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(11,11,11,.28),0 2px 6px rgba(11,11,11,.05);overflow:hidden;position:relative;z-index:3}
   .kpi-float .kpi:first-child{border-left:none}
-  @media(max-width:960px){.kpi-float{margin:-28px 14px 20px;max-width:none;border-radius:20px}.kpi-float .kpi:nth-child(-n+2){border-top:none}.kpi-float .kpi:nth-child(odd){border-left:none}.kpi-float .kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+  @container mic-content (max-width:960px){.kpi-float{margin:-28px 14px 20px;max-width:none;border-radius:20px}.kpi-float .kpi:nth-child(-n+2){border-top:none}.kpi-float .kpi:nth-child(odd){border-left:none}.kpi-float .kpi:nth-child(n+3){border-top:1px solid var(--line)}}
 
 
   /* Sous-navigation sticky (dashboard artiste) */
-  .subnav{position:sticky;top:64px;z-index:50;background:rgba(254,253,252,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .subnav .wrap{display:flex;gap:6px;align-items:center;padding:10px 32px;overflow-x:auto;scrollbar-width:none}
   .subnav .wrap::-webkit-scrollbar{display:none}
   .subnav a{font-size:12.5px;font-weight:600;color:var(--muted-foreground);text-decoration:none;padding:8px 14px;border-radius:9999px;white-space:nowrap;transition:all .2s}
@@ -169,14 +146,10 @@
   .sync .warn{width:6px;height:6px;border-radius:50%;background:var(--amber)}
 
   /* Filtres */
-  .filters{border-bottom:1px solid var(--line);background:var(--background)}
   .filters .wrap{display:flex;align-items:center;gap:10px;padding:14px 32px;flex-wrap:wrap}
   .filters .sep{width:1px;height:22px;background:var(--line);margin:0 6px}
   .filters .right{margin-left:auto;display:flex;align-items:center;gap:12px}
   .filters .chip.active{box-shadow:0 1px 0 rgba(0,0,0,.06)}
-  .dsp-inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
-  .dsp-inline .group-label{margin-right:2px}
-  @media(max-width:760px){ .dsp-inline{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:14px} .dsp-inline::-webkit-scrollbar{display:none} .dsp-inline .chip{flex:none} }
   .af-reset{border-style:dashed}
   
 
@@ -216,7 +189,7 @@
   /* Hero artiste avec photo */
   .a-hero{color:#fff;background:linear-gradient(135deg,var(--accent) 0%,#0B0B0B 72%)}
   .a-hero .wrap{padding:46px 32px 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
-  @media(max-width:960px){.a-hero .wrap{grid-template-columns:1fr}}
+  @container mic-content (max-width:960px){.a-hero .wrap{grid-template-columns:1fr}}
   .a-hero .back{font-size:10px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
   .a-hero .back:hover{color:#fff}
   .a-hero .meta{font-size:10px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.55);margin:20px 0 10px;text-transform:uppercase}
@@ -298,7 +271,7 @@
   .modal .opt span{font-size:12px;color:var(--muted-foreground)}
   .modal input.srch{width:100%;border:0;outline:0;font-family:var(--font);font-size:15px;padding:17px 22px;border-bottom:1px solid var(--line)}
   .modal .grp{font-size:11px;font-weight:600;color:var(--muted-foreground);padding:12px 22px 4px}
-  .modal .srow{display:flex;gap:13px;align-items:center;padding:10px 22px;cursor:pointer;transition:background .15s}
+  .modal .srow{text-decoration:none;display:flex;gap:13px;align-items:center;padding:10px 22px;cursor:pointer;transition:background .15s}
   .modal .srow:hover{background:var(--surface)}
   .modal .srow b{font-size:14px;display:block}
   .modal .srow span{font-size:12px;color:var(--muted-foreground)}
@@ -333,7 +306,7 @@
   .lb-r{grid-template-columns:46px 1fr 1.1fr 96px}
   .lb-p{grid-template-columns:76px 1.3fr 110px 150px 80px}
   .lb-foot{padding:13px 28px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted-foreground);background:var(--surface)}
-  @media(max-width:960px){.lb-a{grid-template-columns:44px 52px 1fr 110px}.lb-t{grid-template-columns:44px 52px 1fr 110px}.lb-p{grid-template-columns:60px 1fr 110px}.hm{display:none!important}.lb-rank{font-size:24px}.lb-val b{font-size:22px}}
+  @container mic-content (max-width:960px){.lb-a{grid-template-columns:44px 52px 1fr 110px}.lb-t{grid-template-columns:44px 52px 1fr 110px}.lb-p{grid-template-columns:60px 1fr 110px}.hm{display:none!important}.lb-rank{font-size:24px}.lb-val b{font-size:22px}}
 
   /* Spotlight sticky */
   .spot{position:sticky;top:84px;border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden;background:var(--card);transition:box-shadow .3s}
@@ -347,10 +320,6 @@
   .spot .stats .lab{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:6px}
   .spot .stats b{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 
-  footer.site .wrap{padding:32px;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.2em;font-weight:600;flex-wrap:wrap;gap:12px}
-  footer.site .np{font-weight:800;font-style:italic;font-size:15px;letter-spacing:-.04em;color:#fff}
-  footer.site .foot-brand{display:inline-flex;align-items:center}
-  footer.site .logo-mic-foot{height:18px;width:auto;display:block}
 
   .note-line{font-size:11.5px;color:var(--muted-foreground);display:flex;gap:8px;align-items:flex-start;margin-top:14px}
   .empty{padding:40px;text-align:center;color:var(--muted-foreground);font-size:13.5px}
@@ -374,7 +343,6 @@
   .lab-hero .btn-light{background:#fff;color:#0A0A0B}
 
   /* Barre de filtres claire page Artistes */
-  .lab-filters{background:var(--background);border-bottom:1px solid var(--line)}
   .lab-filters .wrap{display:flex;align-items:center;gap:10px;padding:14px 32px;flex-wrap:wrap}
   .lab-filters .right{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .lab-filters .hero-input{font-family:var(--font);font-size:13px;border:1px solid var(--line);border-radius:9999px;padding:9px 17px;outline:none;background:var(--card);color:var(--foreground);width:210px;transition:.2s}
@@ -445,7 +413,6 @@
   .sai-band .wrap{display:flex;align-items:center;gap:14px;width:100%}
   .sai-band .kicker{color:rgba(255,255,255,.72);margin:0}
   
-  .sai-tools{border-bottom:1px solid var(--line);background:var(--card)}
   .sai-tools .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
   .sai-tools .right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .drop{border:1.5px dashed #cfcecb;background:var(--card);border-radius:26px;min-height:140px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:border-color .2s,background .2s,transform .2s}
@@ -523,7 +490,6 @@
   /* =========================================================
      MOBILE marges fines, UX app-like
      ========================================================= */
-  .tabbar{display:none}
   .m-only{display:none}
 
   @media(max-width:860px){
@@ -537,44 +503,11 @@
     .num-xl{font-size:30px}
     .num-lg{font-size:24px}
 
-    /* --- Header compact --- */
-    header.site{height:54px}
-    header.site .wrap{gap:10px}
-    nav.main{display:none}
-    .brand{padding:6px 11px}
-    .brand .logo-mic{height:18px}
-    .brand .sub{display:none}
-    .hdr-actions{gap:8px;margin-left:auto}
-    .search-pill{min-width:0;width:38px;height:38px;padding:0;justify-content:center;font-size:0;border-radius:12px}
-    .search-pill kbd{display:none}
-    .search-pill::before{content:"🔍";font-size:15px}
-    .avatar-mc{width:32px;height:32px;font-size:10px}
-
-    /* --- Barre d'onglets bas (app-like) --- */
-    .tabbar{
-      display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;
-      background:rgba(254,253,252,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-      border-top:1px solid var(--line);
-      padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-    }
-    .tabbar a{
-      position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-      min-height:48px;text-decoration:none;color:var(--muted-foreground);font-size:9.5px;font-weight:700;
-      letter-spacing:.04em;border-radius:14px;transition:color .2s,background .2s;-webkit-tap-highlight-color:transparent;
-    }
-    .tabbar a .ic{font-size:17px;line-height:1}
-    .tabbar a.active{color:var(--ink);background:var(--muted)}
-    .tabbar a:active{transform:scale(.96)}
-    .tabbar .count{position:absolute;top:2px;right:calc(50% - 20px);background:var(--pop);color:#fff;font-size:9px;font-weight:800;border-radius:9999px;padding:0 5px;line-height:15px;min-width:15px;text-align:center}
-    .tabbar .count:empty{display:none}
-    .np-proto{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-    #toast{bottom:calc(78px + env(safe-area-inset-bottom));width:calc(100% - 28px);justify-content:center;text-align:center}
+    #toast{bottom:calc(16px + env(safe-area-inset-bottom));width:calc(100% - 28px);justify-content:center;text-align:center}
 
     /* --- Sticky offsets --- */
-    .subnav{top:54px}
     .subnav .wrap{padding:8px 14px;gap:4px}
     .subnav a{padding:8px 12px;font-size:12px}
-    .subnav .right{display:none}
     .sai-rail{position:static;top:auto}
 
     /* --- Filtres : rangée scrollable, pas de retour à la ligne --- */
@@ -698,7 +631,6 @@
     .card.hov:hover,.tile:hover,.artist-card:hover,.changed-card:hover{transform:none;box-shadow:none}
     .np-proto *:hover{transition-duration:.01s}
 
-    footer.site .wrap{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 14px;font-size:11.5px}
     .m-only{display:block}
     .d-only{display:none!important}
   }
@@ -706,7 +638,6 @@
   @media(max-width:400px){
     .wrap{padding:0 12px}
     .kpi .val{font-size:20px}
-    .tabbar a{font-size:9px}
     .a-hero h1{font-size:32px}
   }
 
@@ -716,9 +647,7 @@
     .alert-item:hover{transform:none}
   }
   /* ================= INTRO / LOGIN ================= */
-  body.intro-mode header.site,
-  body.intro-mode footer.site,
-  body.intro-mode .tabbar{display:none!important}
+  body.intro-mode .mic-skip{display:none!important}
   body.intro-mode{overflow:hidden}
   .intro{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#1a1a1c 0%,#0B0B0B 55%,#000 100%);overflow:hidden;padding:40px 18px}
   .intro-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 45%,rgba(200,16,46,.18),transparent 70%)}
@@ -841,65 +770,107 @@
     @page{size:A4;margin:12mm}
   }
 
+  /* MIC content uses the suite's rail, card and responsive sidebar sizing. */
+  .mic-frame{display:flex;flex-direction:column;min-width:0;min-height:calc(100dvh - 24px)}
+  .mic-frame > #app{flex:1;display:flex;flex-direction:column}
+  body:not(.mic-ready) :is(#mic-navigation,.mic-mobile-open,.mic-skip){display:none!important}
+  body:not(.mic-ready) #mic-dock{padding:0}
+  body:not(.mic-ready) .mic-frame{min-height:100dvh}
+  #mic-navigation{z-index:65}
+  #mic-navigation .pyratz-suite-mark > .mic-suite-logo{width:26px;height:auto}
+  #mic-navigation .mic-label-mark{font:800 13px/1 var(--pyratz-font-body);letter-spacing:-.04em}
+  #mic-navigation .mic-footer-logo{display:block;width:70%;max-width:32px;height:auto;filter:brightness(0)}
+  #mic-navigation .cv-provider-avatar svg{width:18px;height:18px}
+  #mic-navigation .cv-provider-status[data-tone="neutral"]{background:#f2f1ef;color:#565452}
+  #mic-navigation .cv-provider-row[data-state="demo"]::after{background:#7d7a75}
+  #mic-navigation .pyratz-navigation-count[hidden]{display:none}
+  #mic-navigation button,#mic-navigation a{cursor:pointer}
+  .mic-drawer-close,.mic-drawer:not([open]){display:none}
+  .mic-drawer{margin:0;padding:0;border:0;background:transparent;color:inherit;overflow:visible}
+  .mic-drawer::backdrop{background:rgba(13,13,13,.4)}
+  body:has(.mic-drawer[open]){overflow:hidden}
+  .mic-menu{position:fixed;inset:auto;margin:0;min-width:180px;max-width:calc(100vw - 24px);padding:6px;border:1px solid var(--border-subtle);border-radius:11px;background:white;color:#0d0d0d;box-shadow:0 12px 32px #0002;font:600 13.5px/20px var(--pyratz-font-body)}
+  .mic-menu strong,.mic-menu small{display:block;padding:2px 8px}.mic-menu small{color:#646360;margin-bottom:8px}
+  .mic-menu-heading{padding:5px 8px;color:#646360;font:650 10px/16px var(--pyratz-font-body);letter-spacing:.1em;text-transform:uppercase}
+  .mic-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:8px;border:0;border-radius:6px;background:white;color:inherit;text-align:start;font:inherit}
+  .mic-menu button:hover,.mic-menu button:focus-visible{background:#f2f1ef}.mic-menu button[aria-pressed="true"]::after{content:'✓'}
+  #mic-tip{position:fixed;z-index:300;transform:translateY(-50%);pointer-events:none}#mic-tip[hidden]{display:none}
+  .mic-skip{position:fixed;top:8px;left:8px;transform:translateY(-160%);z-index:175;background:white;padding:8px 14px;border-radius:6px}.mic-skip:focus{transform:none}
+  .mic-mobile-open{display:none}
+  #app > :is(.lab-hero,.a-hero,.band.dark):first-child{border-radius:var(--radius-card);overflow:clip}
+  #app{min-width:0;container:mic-content / inline-size;--tools-top:max(8px,env(safe-area-inset-top));--tools-gap:12px}
+  .page-tools{
+    position:sticky;top:var(--tools-top);z-index:50;flex:none;min-width:0;
+    margin:10px 0 0;border:1px solid var(--line);border-radius:16px;
+    background:var(--card);box-shadow:0 3px 14px rgba(11,11,11,.07);
+  }
+  .page-tools .wrap,.page-tools .tool-row{
+    display:flex;align-items:center;gap:8px;max-width:none;min-width:0;
+    padding:8px 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;
+    flex-wrap:nowrap;
+  }
+  .page-tools :is(.wrap,.tool-row)>*{flex:none}
+  .page-tools .subnav + .filters{border-top:1px solid var(--line)}
+  .page-tools :is(.subnav,.filters){background:transparent;border-bottom:0}
+  .page-tools .filter-group{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .page-tools .filter-group + .filter-group{border-left:1px solid var(--line);padding-left:10px}
+  .page-tools .group-label{display:inline-block;margin-right:2px}
+  .page-tools .right{flex-wrap:nowrap}
+  .page-tools .hero-input{width:clamp(150px,24vw,260px);min-width:0}
+  .page-tools :is(a,button,input):focus-visible{outline:2px solid #163b80;outline-offset:1px}
+  #app [id^="s-"]{scroll-margin-top:calc(var(--tools-top) + var(--tools-height,105px) + var(--tools-gap))}
+  #app :is(.spot,.sai-rail){top:calc(var(--tools-top) + var(--tools-height,60px) + var(--tools-gap))}
+  .filters.page-tools + section.band{min-height:calc(100dvh - var(--tools-top) - var(--tools-height,60px))}
+  #ch-body .page-tools{margin-bottom:14px}
+  @container mic-content (max-width:760px){
+    .page-tools{margin-inline:8px;border-radius:14px}
+    .page-tools .wrap,.page-tools .tool-row{padding:7px;gap:6px}
+    .page-tools .sync{display:none}
+    .page-tools.lab-filters .right{display:flex;width:100%;margin:0;gap:8px}
+    .page-tools.lab-filters .hero-input{flex:1 1 auto;padding:7px 12px;width:0;height:34px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @container mic-content (max-width:1080px){.g-main{grid-template-columns:minmax(0,1fr)}.lab-hero .wrap{grid-template-columns:minmax(0,1fr)}.lab-hero .stack{display:none}}
+  @container mic-content (max-width:400px){.comp-row{flex-wrap:wrap}.card:has(> table.data){overflow-x:auto}}
+  @container mic-content (max-width:800px){.g2,.g3,.g4,.a-hero .wrap{grid-template-columns:minmax(0,1fr)}.lb-a,.lb-t{grid-template-columns:36px 48px minmax(0,1fr) auto;gap:10px}.lb-p{grid-template-columns:50px minmax(0,1fr) auto}.hm{display:none!important}}
+
+  @media(max-width:839.98px){
+    .mic-frame{min-height:100dvh}
+    body.mic-ready .mic-mobile-open{display:grid;place-items:center;align-self:start;margin:6px 12px;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+    .mic-mobile-open svg{width:20px;height:20px}
+    .mic-drawer[open]{inset:12px auto 12px 12px;height:calc(100dvh - 24px);max-height:none;width:min(342px,calc(100vw - 36px));max-width:none}
+    .mic-drawer[open] #mic-navigation{display:flex;position:static;height:100%;gap:12px;--pyratz-suite-rail-size:44px;--pyratz-suite-rail-gap:8px;--pyratz-suite-rail-icon:20px}
+    .mic-drawer .pyratz-suite-rail-column{flex:none;position:relative;isolation:isolate;padding-block:10px}.mic-drawer .pyratz-suite-rail-column::before{content:"";position:absolute;inset:0 -6px;z-index:-1;background:var(--pyratz-suite-surface);border:1px solid var(--pyratz-suite-line);border-radius:var(--pyratz-foundation-radius-16);box-shadow:var(--pyratz-suite-shadow)}.mic-drawer .pyratz-suite-sidebar{flex:1;position:relative;min-width:0}.mic-drawer .pyratz-suite-card{height:100%}
+    .mic-drawer .pyratz-suite-toggle{display:none}.mic-drawer .mic-drawer-close{position:absolute;z-index:1;top:12px;right:9px;border:0;border-radius:8px;width:44px;height:44px;display:grid;place-items:center;background:transparent;color:#575653}
+    .mic-drawer .pyratz-suite-brand{padding-right:34px}.mic-drawer .pyratz-suite-link-group a,.mic-drawer .mic-menu button{min-height:44px}
+    .mic-drawer .pyratz-suite-rail-column,.mic-drawer .pyratz-suite-sidebar{animation:mic-drawer-enter .25s cubic-bezier(.2,.8,.2,1)}
+    @keyframes mic-drawer-enter{from{transform:translateX(-104%)}to{transform:none}}
+  }
+  @media(prefers-reduced-motion:reduce){.mic-drawer .pyratz-suite-rail-column,.mic-drawer .pyratz-suite-sidebar{animation:none}}
+
 </style>
 
 
+<link rel="stylesheet" href="./suite-navigation.css">
 </head>
 <body>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#/intro" title="Écran d'accueil #MIC mock"><img class="logo-mic" src="/__l5e/assets-v1/edc626b7-3a66-45a2-946d-aedc2393da1e/MIC_LOGO.svg" alt="MIC"></a>
-    <nav class="main" id="nav">
-      <a href="#/home" data-r="home">Accueil</a>
-      <a href="#/artistes" data-r="artistes">Artistes</a>
-      <a href="#/classements" data-r="classements">Classements</a>
-      <a href="#/saisie" data-r="saisie">Saisie</a>
-      <a href="#/alertes" data-r="alertes">Alertes <span class="count" id="nav-alert-count"></span></a>
-    </nav>
-    <div class="hdr-actions">
-      <div class="search-pill" onclick="openSearch()">🔍 Rechercher <kbd>⌘K</kbd></div>
-      <div class="prof">
-        <div class="avatar-mc" id="prof-av" onclick="profToggle(event)" title="Mon profil">MC</div>
-        <div class="prof-menu" id="prof-menu">
-          <div class="prof-head">
-            <div class="av">MC</div>
-            <div style="min-width:0">
-              <div class="nm">Margot Charrié</div>
-              <div class="em">margot.charrie@6et7.fr</div>
-            </div>
-          </div>
-          <span class="prof-role">Label 6&amp;7 · Marketing</span>
-          <div class="prof-sep"></div>
-          <button class="prof-i" onclick="profAct('Mon profil')"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Mon profil</button>
-          <div class="prof-sep"></div>
-          <button class="prof-i danger" onclick="profClose();micLogout()"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/></svg></span>Se déconnecter</button>
-          <div class="prof-foot">#MIC mock · v2.5</div>
-        </div>
-      </div>
+<a class="mic-skip" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">Aller au contenu</a>
+<div class="cv-theme-root" data-radius="medium" data-pyratz-theme="jack-light" data-pyratz-brand="codevoucher"><div id="mic-dock" class="pyratz-suite-shell" data-sidebar="automatic" data-has-apps="true" data-content-width="wide">
+<div class="pyratz-suite-desktop" id="mic-navigation"><div class="pyratz-suite-rail-column"><nav class="pyratz-suite-rail" aria-label="Labels"><a href="?label=6-7#/artistes" data-label="6-7" class="pyratz-navigation-item" data-hint="Label 6&amp;7" data-hint-kind="rail" aria-label="Label 6&amp;7"><span class="mic-label-mark" aria-hidden="true">6&amp;7</span></a><a href="?label=sr#/artistes" data-label="sr" class="pyratz-navigation-item" data-hint="Syndicate Records" data-hint-kind="rail" aria-label="Syndicate Records"><span class="mic-label-mark" aria-hidden="true">SR</span></a></nav><div class="pyratz-suite-rail-footer"><button data-hint="Ajouter une application" data-hint-kind="rail" aria-label="Ajouter une application" aria-haspopup="dialog" data-state="closed" data-slot="tooltip-trigger" type="button" class="pyratz-button cv-suite-rail-action cv-suite-add" data-variant="secondary" data-icon-only="true" data-message="Ajouter une application · indisponible dans cette démo."><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button><button aria-label="Préférences" data-hint="Préférences" data-hint-kind="rail" type="button" class="pyratz-button cv-suite-rail-action cv-suite-settings" data-variant="secondary" data-icon-only="true" popovertarget="mic-prefs" aria-controls="mic-prefs" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button><a href="#" data-hint="Pyratz Intelligence" data-hint-kind="rail" aria-label="Pyratz Intelligence" data-state="closed" data-slot="tooltip-trigger" class="pyratz-navigation-item cv-suite-rail-action cv-suite-intelligence" data-message="Pyratz Intelligence · indisponible dans cette démo."><img class="mic-footer-logo" src="/__l5e/assets-v1/edc626b7-3a66-45a2-946d-aedc2393da1e/MIC_LOGO.svg" alt=""></a></div></div><div class="pyratz-suite-sidebar"><div class="pyratz-suite-card"><div class="pyratz-suite-brand"><span class="pyratz-suite-mark" aria-hidden="true"><img class="mic-suite-logo" src="/__l5e/assets-v1/edc626b7-3a66-45a2-946d-aedc2393da1e/MIC_LOGO.svg" alt=""></span><span class="pyratz-suite-brand-name">Music Copilot</span></div><button type="button" class="mic-drawer-close" id="mic-close" aria-label="Fermer la navigation" onclick="micCloseDrawer()"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button><nav id="mic-pages" class="pyratz-suite-links" aria-label="Navigation principale"><div class="pyratz-suite-context"><button type="button" id="mic-workspace" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-slot="dropdown-menu-trigger" class="cv-workspace-trigger" aria-label="Espace de travail : Label 6&amp;7" popovertarget="mic-workspace-menu" aria-controls="mic-workspace-menu" data-hint="Label 6&amp;7" data-hint-kind="side"><span class="cv-workspace-tile" aria-hidden="true">6</span><span class="cv-sidebar-label cv-workspace-label"><small>Espace de travail</small><strong>Label 6&amp;7</strong></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down cv-workspace-chevron" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg></button></div><div class="pyratz-suite-link-group"><a href="#/home" data-state="closed" data-slot="tooltip-trigger" class="pyratz-navigation-item" data-hint="Copilote" data-hint-kind="side" data-page="home" aria-label="Copilote"><span class="pyratz-suite-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg></span><span class="pyratz-suite-label">Copilote</span></a><a href="#/artistes" data-state="closed" data-slot="tooltip-trigger" class="pyratz-navigation-item" data-hint="Artistes" data-hint-kind="side" data-page="artistes" aria-label="Artistes"><span class="pyratz-suite-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg></span><span class="pyratz-suite-label">Artistes</span></a><a href="#/classements" data-state="closed" data-slot="tooltip-trigger" class="pyratz-navigation-item" data-hint="Classements" data-hint-kind="side" data-page="classements" aria-label="Classements"><span class="pyratz-suite-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-column-increasing" aria-hidden="true"><path d="M5 21v-6"></path><path d="M12 21V9"></path><path d="M19 21V3"></path></svg></span><span class="pyratz-suite-label">Classements</span></a><a href="#/alertes" data-state="closed" data-slot="tooltip-trigger" class="pyratz-navigation-item" data-hint="Alertes" data-hint-kind="side" data-page="alertes" aria-label="Alertes"><span class="pyratz-suite-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></span><span class="pyratz-suite-label">Alertes</span><span id="mic-alert-badge" class="pyratz-navigation-count" aria-hidden="true"><span id="mic-alerts" class="pyratz-suite-count-value"></span></span></a></div><div class="pyratz-suite-link-group pyratz-suite-secondary"><a href="#/saisie/physique" data-state="closed" data-slot="tooltip-trigger" class="pyratz-navigation-item" data-hint="Ventes physiques" data-hint-kind="side" data-page="physique" aria-label="Ventes physiques"><span class="pyratz-suite-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-disc3 lucide-disc-3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6 12c0-1.7.7-3.2 1.8-4.2"></path><circle cx="12" cy="12" r="2"></circle><path d="M18 12c0 1.7-.7 3.2-1.8 4.2"></path></svg></span><span class="pyratz-suite-label">Ventes physiques</span></a><a href="#/saisie/actus" data-state="closed" data-slot="tooltip-trigger" class="pyratz-navigation-item" data-hint="Actualités" data-hint-kind="side" data-page="actus" aria-label="Actualités"><span class="pyratz-suite-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg></span><span class="pyratz-suite-label">Actualités</span></a></div><div class="pyratz-suite-footer"><div role="group" aria-label="Sources de données" class="cv-sign-in"><div class="cv-sign-in-heading"><p>Sources de données</p><span class="relative inline-flex shrink-0"><button data-cv-inline="" aria-label="À propos des sources" type="button" class="pyratz-button inline-flex h-8 w-8 items-center justify-center text-inherit rounded-pill hover:bg-sunken" data-variant="ghost" data-icon-only="true" data-message="Les données de ce tableau de bord sont des données de démonstration."><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></button></span></div><ul class="cv-sign-in-list"><li><a aria-label="Spotify : données de démo" class="cv-provider-row" data-state="demo" href="#" data-hint="Spotify" data-hint-kind="side" data-message="Spotify · données de démonstration."><span class="cv-provider-avatar"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio" aria-hidden="true"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"></path><path d="M19.075 4.933a10 10 0 0 1 0 14.134"></path><path d="M4.925 19.067a10 10 0 0 1 0-14.134"></path><path d="M7.753 16.239a6 6 0 0 1 0-8.478"></path><circle cx="12" cy="12" r="2"></circle></svg></span><span class="cv-sidebar-label cv-provider-name">Spotify</span><span class="pyratz-status cv-sidebar-label cv-provider-status" data-tone="neutral">Démo</span></a></li><li><a aria-label="Believe : données de démo" class="cv-provider-row" data-state="demo" href="#" data-hint="Believe" data-hint-kind="side" data-message="Believe · données de démonstration."><span class="cv-provider-avatar"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-audio-lines" aria-hidden="true"><path d="M2 10v3"></path><path d="M6 6v11"></path><path d="M10 3v18"></path><path d="M14 8v7"></path><path d="M18 5v13"></path><path d="M22 10v3"></path></svg></span><span class="cv-sidebar-label cv-provider-name">Believe</span><span class="pyratz-status cv-sidebar-label cv-provider-status" data-tone="neutral">Démo</span></a></li></ul></div><button type="button" class="pyratz-button cv-sidebar-account-action" data-variant="ghost" data-hint="Rechercher" data-hint-kind="side" aria-label="Rechercher" data-action="search"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="cv-sidebar-label">Rechercher</span></button><button type="button" class="pyratz-button cv-sidebar-account-action" data-variant="ghost" data-hint="Mon compte" data-hint-kind="side" aria-label="Mon compte" id="prof-av" popovertarget="prof-menu" aria-controls="prof-menu"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-user-round" aria-hidden="true"><path d="M18 20a6 6 0 0 0-12 0"></path><circle cx="12" cy="10" r="4"></circle><circle cx="12" cy="12" r="10"></circle></svg><span class="cv-sidebar-label">Mon compte</span></button><button type="button" class="pyratz-button cv-sidebar-account-action" data-variant="ghost" data-hint="Se déconnecter" data-hint-kind="side" aria-label="Se déconnecter" data-action="logout"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg><span class="cv-sidebar-label">Se déconnecter</span></button></div></nav></div><button class="pyratz-suite-toggle" type="button" aria-label="Replier le menu" aria-controls="mic-pages" aria-expanded="true" aria-keyshortcuts="Control+B Meta+B" data-state="closed" data-slot="tooltip-trigger" id="mic-toggle" onclick="micToggleWidth()"><span class="pyratz-suite-toggle-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></span></button></div><div popover="" id="mic-workspace-menu" class="mic-menu" role="dialog" aria-label="Espace de travail"><div class="mic-menu-heading">Espace de travail</div><button type="button" data-label="all">Tous les labels</button><button type="button" data-label="6-7">Label 6&amp;7</button><button type="button" data-label="sr">Syndicate Records</button></div>
+<div popover="" id="mic-prefs" class="mic-menu" role="dialog" aria-label="Préférences de navigation"><div class="mic-menu-heading">Affichage du menu</div><button type="button" data-width="auto">Automatique</button><button type="button" data-width="expanded">Déplié</button><button type="button" data-width="compact">Replié</button></div>
+<div popover="" id="prof-menu" class="mic-menu" role="dialog" aria-label="Mon compte"><div class="mic-menu-heading">Mon compte</div><strong>Margot Charrié</strong><small>Label 6&amp;7 · Marketing</small><button type="button" data-action="logout">Se déconnecter <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg></button></div></div>
+<dialog class="mic-drawer" id="mic-drawer" aria-label="Navigation MIC"></dialog>
+<div class="app-frame mic-frame">
+<button class="mic-control mic-mobile-open" id="mic-open" aria-label="Ouvrir la navigation" aria-controls="mic-drawer" aria-expanded="false" onclick="micOpenDrawer()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mic-icon" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
+<div id="mic-tip" class="pyratz-tooltip-content pyratz-suite-hint" role="tooltip" hidden></div>
 
-    </div>
-  </div>
-</header>
+<main id="app" tabindex="-1"></main>
 
-<main id="app"></main>
+</div></div></div>
 
-<footer class="site">
-  <div class="wrap">
-    <span class="foot-brand"><img class="logo-mic-foot" src="/__l5e/assets-v1/edc626b7-3a66-45a2-946d-aedc2393da1e/MIC_LOGO.svg" alt="#MIC">&nbsp;&nbsp;for label 6&amp;7 · MVP V1 · PROTOTYPE</span>
-    <span>6&amp;7 HASHTAG · 2026</span>
-  </div>
-</footer>
 
-<nav class="tabbar" id="tabbar" aria-label="Navigation mobile">
-  <a href="#/home" data-r="home"><span class="ic">◎</span>Accueil</a>
-  <a href="#/artistes" data-r="artistes"><span class="ic">♪</span>Artistes</a>
-  <a href="#/classements" data-r="classements"><span class="ic">▤</span>Tops</a>
-  <a href="#/saisie" data-r="saisie"><span class="ic">✚</span>Saisie</a>
-  <a href="#/alertes" data-r="alertes"><span class="ic">⚑</span>Alertes<span class="count" data-alert-count></span></a>
-</nav>
-
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="overlay" onclick="if(event.target===this)closeOverlay()"><div class="modal" id="modal"></div></div>
 <div id="pdfview" class="pdfv">
   <div class="pdfv-bar">
@@ -917,7 +888,7 @@
 const SEMAINE = { num: 31, du: 'ven 24/07', au: 'ven 31/07/2026' };
 const SEUILS = { streaming: 20, shazam: 300, score: 50 }; // §8.3 fixes V1
 
-const ARTISTS = [
+const ARTIST_CATALOG = [
   { id:'zazie', nom:'Zazie', label:'6&7', genre:'Pop · Chanson', ville:'Paris, FR', accent:'#C8102E',
     bio:"Autrice-compositrice icône de la pop francophone, retour attendu avec un single épuré.",
     streams:2900000, delta:12.4, listeners:3100000, listenersDelta:4.1, score:62, scorePrev:57,
@@ -1022,7 +993,7 @@ const ARTISTS = [
 ];
 
 /* Alertes générées par le moteur de règles (§8.3 seuils fixes) */
-const ALERTES = [
+const ALL_ALERTS = [
   { id:'a1', cat:'STREAMING', color:'#16A34A', ic:'↑', niveau:'titre', artiste:'jeremy-frerot', crit:'opp',
     link:'#/titre/FR-6V8-26-00214',
     txt:'Jérémy Frerot · « Un homme » : +22.8% de streams (S31 vs S30)',
@@ -1056,6 +1027,13 @@ const ALERTES = [
     txt:'Jérémy Frerot : Score Spotify 58/100 au-dessus du seuil',
     rule:'Règle : popularity > 50', time:'ven. dernier', ts:'ven. 24/07/2026 · 06:00 CET' },
 ];
+
+const LABELS = {
+  '6-7': { name:'Label 6&7', artistLabel:'6&7', mark:'6&7' },
+  sr: { name:'Syndicate Records', artistLabel:'Syndicate Records', mark:'SR' },
+};
+let currentLabel = null;
+let ARTISTS = ARTIST_CATALOG, ALERTES = ALL_ALERTS;
 
 /* Saisies manuelles (historisées comme les données auto §7.5) */
 let SAISIES = [
@@ -1379,20 +1357,35 @@ function openSearch(){
     <div id="srch-res" style="padding-bottom:10px"></div>`;
   $('#overlay').classList.add('show');
   filterSearch('');
-  setTimeout(() => $('#srch-inp').focus(), 50);
+  setTimeout(() => $('#srch-inp')?.focus(), 50);
 }
 function filterSearch(q){
   q = (q || '').toLowerCase();
   const as = ARTISTS.filter(a => a.nom.toLowerCase().includes(q)).slice(0,5);
   const ts = ARTISTS.flatMap(a => a.titres.filter(t => t.titre.toLowerCase().includes(q) || t.isrc.toLowerCase().includes(q)).map(t => ({a,t}))).slice(0,4);
   $('#srch-res').innerHTML =
-    (as.length ? `<div class="grp">Artistes</div>` + as.map(a => `<div class="srow" onclick="closeOverlay();location.hash='#/artiste/${a.id}'">${coverPh(a, a.titres[0].isrc)}<div><b>${a.nom}</b><span>${a.label} · ${a.genre}</span></div></div>`).join('') : '') +
-    (ts.length ? `<div class="grp">Titres</div>` + ts.map(({a,t}) => `<div class="srow" onclick="closeOverlay();location.hash='#/titre/${t.isrc}'">${coverPh(a, t.isrc)}<div><b>${t.titre}</b><span>${a.nom} · ${t.isrc}</span></div></div>`).join('') : '') +
+    (as.length ? `<div class="grp">Artistes</div>` + as.map(a => `<a class="srow" href="#/artiste/${a.id}" onclick="closeOverlay()">${coverPh(a, a.titres[0].isrc)}<div><b>${a.nom}</b><span>${a.label} · ${a.genre}</span></div></a>`).join('') : '') +
+    (ts.length ? `<div class="grp">Titres</div>` + ts.map(({a,t}) => `<a class="srow" href="#/titre/${t.isrc}" onclick="closeOverlay()">${coverPh(a, t.isrc)}<div><b>${t.titre}</b><span>${a.nom} · ${t.isrc}</span></div></a>`).join('') : '') +
     (!as.length && !ts.length ? `<div class="empty">Aucun résultat dans le périmètre V1.</div>` : '');
 }
 document.addEventListener('keydown', e => {
-  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
-  if (e.key === 'Escape') { closeOverlay(); closePdf(); }
+  if (!document.body.classList.contains('mic-ready')) return;
+  const command = e.metaKey || e.ctrlKey;
+  if (command && e.key.toLowerCase() === 'k'){
+    e.preventDefault(); micCloseDrawer(); micCloseMenus(); openSearch();
+  } else if (command && e.key.toLowerCase() === 'b' && micWide.matches){
+    e.preventDefault(); micToggleWidth();
+  } else if (e.key === 'Escape' && !micDrawer.open){
+    if (micNav.querySelector(':popover-open')) return;
+    if ($('#pdfview').classList.contains('show')) closePdf();
+    else if ($('#overlay').classList.contains('show')){
+      const searching = Boolean($('#srch-inp'));
+      closeOverlay();
+      if (searching) (micWide.matches ? micNav.querySelector('[data-action="search"]') : $('#mic-open')).focus();
+    }
+
+    micHideTip();
+  }
 });
 
 const syncHtml = `<span class="sync"><span class="ok"></span>S${SEMAINE.num} · VEN→VEN</span><span class="sync" title="Délai de reporting Believe 48–72h (§8.2)"><span class="warn"></span>BELIEVE J-3</span>`;
@@ -1501,14 +1494,12 @@ function filteredSources(t){
 function setFilter(key, val){
   if (AF[key] === val) return;
   AF[key] = val;
-  const y = window.scrollY;
-  render();
-  window.scrollTo(0, y);
+  render(true);
   toast(`Périmètre : <b>${AF.periode} · ${AF.dsp === 'Tous' ? 'tous DSP' : AF.dsp} · ${AF.pays}</b>`);
 }
 function resetFilters(){
   AF.periode = '1 sem'; AF.dsp = 'Tous'; AF.pays = 'Monde';
-  const y = window.scrollY; render(); window.scrollTo(0, y);
+  render(true);
   toast('Filtres réinitialisés');
 }
 const afChips = (key, vals, icons) => vals.map(p =>
@@ -1533,20 +1524,14 @@ const PAYS_ICONS = {
 };
 
 /** Filtre DSP contextuel, affiché uniquement dans la section Streaming. */
-function dspInline(){
-  return `<div class="dsp-inline">
-    <span class="group-label">DSP</span>
-    ${afChips('dsp', ['Tous','Spotify','Apple','Deezer','Amazon'], DSP_ICONS)}
-  </div>`;
-}
-
 function filtersBar(ctx, slim=false){
-  return `<div class="filters"><div class="wrap">
-    <span class="group-label">Période</span>
-    ${afChips('periode', ['1 sem','1 mois','3 mois'])}
-    <span class="sep"></span>
-    <span class="group-label">Pays</span>
-    ${afChips('pays', ['Monde','FR','BE','CH'], PAYS_ICONS)}
+  return `<div class="filters${slim ? '' : ' page-tools'}" role="group" aria-label="Filtres"><div class="wrap">
+    <div class="filter-group" role="group" aria-label="Période"><span class="group-label">Période</span>
+      ${afChips('periode', ['1 sem','1 mois','3 mois'])}</div>
+    <div class="filter-group" role="group" aria-label="Pays"><span class="group-label">Pays</span>
+      ${afChips('pays', ['Monde','FR','BE','CH'], PAYS_ICONS)}</div>
+    <div class="filter-group" role="group" aria-label="DSP"><span class="group-label">DSP</span>
+      ${afChips('dsp', ['Tous','Spotify','Apple','Deezer','Amazon'], DSP_ICONS)}</div>
     ${afDefault() ? '' : `<button class="chip chip-sm af-reset" onclick="resetFilters()">Réinitialiser ✕</button>`}
     ${slim ? '' : `<div class="right">${syncHtml}<button class="btn btn-dark btn-sm" onclick="openExport('${ctx}')">Exporter <span class="ar">↗</span></button></div>`}
   </div></div>`;
@@ -1678,7 +1663,7 @@ function labelHero(){
   const hero = `<section class="lab-hero"><div class="wrap">
         <div>
           <div class="head-row">
-            <div class="kicker"><span class="dot"></span>LABEL 6&7 · ${ARTISTS.length} ARTISTES · S${SEMAINE.num} (${SEMAINE.du} → ${SEMAINE.au})</div>
+            <div class="kicker"><span class="dot"></span>${(currentLabel?.name || 'Tous les labels').toUpperCase()} · ${ARTISTS.length} ARTISTES · S${SEMAINE.num} (${SEMAINE.du} → ${SEMAINE.au})</div>
           </div>
           <h1 class="rv in">Top roster<span style="color:#C8102E">.</span></h1>
           <p class="lead">Le classement streaming de la semaine un rang, un chiffre, une tendance, puis la vue 360° de chaque artiste.</p>
@@ -1693,9 +1678,9 @@ function labelHero(){
       </div></section>`;
   return `${hero}
   ${labelKpis(tot, dLab, lis, shaz, soc)}
-  <div class="lab-filters"><div class="wrap">
+  <div class="lab-filters page-tools"><div class="wrap">
     <div class="right" style="margin-left:auto">
-      <input class="hero-input" placeholder="Filtrer le roster..." value="${rosterQuery}" oninput="rosterQuery=this.value;renderRosterOnly()">
+      <input class="hero-input" aria-label="Filtrer le roster" placeholder="Filtrer le roster..." value="${rosterQuery}" oninput="rosterQuery=this.value;renderRosterOnly()">
       ${syncHtml}<button class="btn btn-dark btn-sm" onclick="openExport('Leaderboard roster S${SEMAINE.num}')">Exporter <span class="ar">↗</span></button>
     </div>
   </div></div>`;
@@ -1728,31 +1713,32 @@ function chRows(key){
     <span class="hm" style="text-align:right">Meilleur</span><span class="hm" style="text-align:right">Semaines</span><span class="hm" style="text-align:right">Certif.</span>
   </div>`;
   return head + c.items.map(i => {
-    const href = i.id ? (key === 'titres' && i.isrc ? '#/titre/' + i.isrc : '#/artiste/' + i.id) : '';
+    const inRoster = Boolean(artist(i.id));
+    const href = inRoster ? (key === 'titres' && i.isrc ? '#/titre/' + i.isrc : '#/artiste/' + i.id) : '';
     const inner = `
       <span class="ch-pos"><b>${String(i.pos).padStart(2,'0')}</b>${chMove(i.pos, i.prev)}</span>
-      <span class="ch-t"><b>${i.titre}${i.id ? '<i class="ch-mine" title="Artiste du roster"></i>' : ''}</b><span>${i.artiste}${i.id ? ' · roster 6&7' : ''}</span></span>
+      <span class="ch-t"><b>${i.titre}${inRoster ? '<i class="ch-mine" title="Artiste du roster"></i>' : ''}</b><span>${i.artiste}${inRoster ? ' · roster' : ''}</span></span>
       <span class="ch-num hm">${fmt(i.val)}<div class="ch-sub">${c.unit}</div></span>
       <span class="ch-num hm">#${i.best}</span>
       <span class="ch-num hm">${i.sem}</span>
       <span class="hm" style="text-align:right"><span class="ch-cert${i.cert !== '—' ? ' on' : ''}">${i.cert}</span></span>`;
-    return i.id ? `<a class="ch-row" href="${href}">${inner}</a>` : `<div class="ch-row">${inner}</div>`;
+    return inRoster ? `<a class="ch-row" href="${href}">${inner}</a>` : `<div class="ch-row">${inner}</div>`;
   }).join('');
 }
 function setChartTab(k){ chartTab = k; const el = $('#ch-body'); if (el) el.innerHTML = chBody(); }
 function chBody(){
   const c = CLASSEMENTS[chartTab];
-  const mine = c.items.filter(i => i.id);
-  return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+  const mine = c.items.filter(i => artist(i.id));
+  return `<div class="page-tools" role="group" aria-label="Classement"><div class="tool-row">
       ${CHART_TABS.map(([k,l]) => `<button class="chip ${chartTab === k ? 'active' : ''}" onclick="setChartTab('${k}')">${l}</button>`).join('')}
       <span class="ch-sub" style="margin-left:auto">${c.src} · relevé ${c.date}</span>
-    </div>
+    </div></div>
     <div class="ch-tbl">${chRows(chartTab)}</div>
     <div class="note-line">${mine.length} entrée${mine.length > 1 ? 's' : ''} du roster dans le ${c.titre} · meilleure position #${Math.min(...mine.map(i => i.pos))} (${mine.sort((x,y) => x.pos - y.pos)[0].artiste}).</div>`;
 }
 function vClassements(){
   const A = CLASSEMENTS.albums, T = CLASSEMENTS.titres;
-  const mA = A.items.filter(i => i.id), mT = T.items.filter(i => i.id);
+  const mA = A.items.filter(i => artist(i.id)), mT = T.items.filter(i => artist(i.id));
   const ventes = mA.reduce((s,i) => s + i.val, 0);
   const strm = mT.reduce((s,i) => s + i.val, 0);
   const bestA = mA.sort((x,y) => x.pos - y.pos)[0], bestT = mT.sort((x,y) => x.pos - y.pos)[0];
@@ -1812,7 +1798,7 @@ function vArtistes(){
       <div class="lb rv" id="roster-grid">${rosterRows()}</div>
       ${spotlight(spot)}
     </div>
-    <div class="note-line">ⓘ Liste artistes figée pour le cadrage V1 · ⚑ Laura Ferré : accès Believe individuel (co-exploitation PlayTwo).</div>
+    <div class="note-line">ⓘ Liste artistes figée pour le cadrage V1${artist('laura-ferre') ? ' · ⚑ Laura Ferré : accès Believe individuel (co-exploitation PlayTwo).' : '.'}</div>
   </div></section>`;
 }
 function spotArtist(){
@@ -1826,7 +1812,7 @@ function setSpot(id){
   if (el) el.outerHTML = spotlight(artist(id));
 }
 function albumRows(){
-  const list = [...ALBUMS].sort((x,y) => y.ventes - x.ventes)
+  const list = ALBUMS.filter(al => artist(al.artiste)).sort((x,y) => y.ventes - x.ventes)
     .filter(al => (artist(al.artiste)?.nom || '').toLowerCase().includes(rosterQuery.toLowerCase()) || al.titre.toLowerCase().includes(rosterQuery.toLowerCase()));
   const head = `<div class="lb-head lb-a">
     <span>Rang</span><span></span><span>Album · artiste</span>
@@ -2011,16 +1997,17 @@ function vArtiste(id){
     <div class="kpi rv"><div class="lab">Audience sociale${AF.pays === 'Monde' ? '' : ' · ' + AF.pays}</div><div class="val">${fmt(Math.round((a.social.ig + a.social.tt) * geo))} <span class="cmp">${deltaHtml(a.social.igD)}</span></div></div>
   </div>
 
-  <div class="subnav"><div class="wrap">
-    ${SECTIONS.map(([id2,l],i) => `<a href="#s-${id2}" onclick="event.preventDefault();document.getElementById('s-${id2}').scrollIntoView({behavior:'smooth',block:'start'})" ${i===0?'class="on"':''}>${l}</a>`).join('')}
+  <div class="page-tools">
+  <nav class="subnav" aria-label="Rubriques de la fiche artiste"><div class="wrap">
+    ${SECTIONS.map(([id2,l],i) => `<a href="#s-${id2}" onclick="event.preventDefault();document.getElementById('s-${id2}').scrollIntoView({block:'start'})" ${i===0?'class="on" aria-current="location"':''}>${l}</a>`).join('')}
     <div class="right">${syncHtml}<button class="btn btn-dark btn-sm" onclick="openExport('Dashboard ${a.nom}','artiste','${a.id}')">Exporter <span class="ar">↗</span></button></div>
-  </div></div>
-
+  </div></nav>
   ${filtersBar('Dashboard ' + a.nom, true)}
+  </div>
 
   <section class="band"><div class="wrap">
 
-    <div id="s-synthese" style="scroll-margin-top:130px">
+    <div id="s-synthese">
       <div class="card rv" style="background:color-mix(in srgb, var(--accent) 4%, var(--card))">
         <div class="kicker"><span class="dot" style="background:var(--accent)"></span>EXECUTIVE SUMMARY · S${SEMAINE.num} (${SEMAINE.du} → ${SEMAINE.au})</div>
         <p style="margin-top:12px;font-size:17px;line-height:1.55;font-weight:500">${summary}</p>
@@ -2028,7 +2015,7 @@ function vArtiste(id){
       ${alertsA.length ? `<div class="grid" style="gap:10px;margin-top:14px">${alertsA.map(alertItem).join('')}</div>` : ''}
     </div>
 
-    <div id="s-titres" style="scroll-margin-top:130px;margin-top:56px">
+    <div id="s-titres" style="margin-top:56px">
       <h2 class="h-sect rv">Titres<span style="color:var(--accent)">.</span> <small>classés par streams ${P.lab}${AF.dsp === 'Tous' ? '' : ' · ' + AF.dsp}${AF.pays === 'Monde' ? '' : ' · ' + AF.pays} · cliquer pour le drill-down ISRC/UPC</small></h2>
       <div class="lb rv">
         ${[...tl].sort((x,y) => periodSeries(a,y).total - periodSeries(a,x).total).map((t,i,arr) => { const sj = shz(t.shazamJour); const flag = sj > SEUILS.shazam; const ts = periodSeries(a,t); const td = periodDelta(t); return `
@@ -2045,10 +2032,9 @@ function vArtiste(id){
       </div>
     </div>
 
-    <div id="s-streaming" style="scroll-margin-top:130px;margin-top:56px">
+    <div id="s-streaming" style="margin-top:56px">
       <h2 class="h-sect rv">Streaming<span style="color:var(--accent)">.</span> <small>${AF.dsp === 'Tous' ? 'streams globaux' : 'streams ' + AF.dsp} · sources · seuil ± 20%</small></h2>
       <p class="h-sub">Comparaison semaine N vs N-1 · ${AF.dsp === 'Tous' ? 'Spotify, Apple, Deezer, Amazon' : AF.dsp} · ${AF.pays === 'Monde' ? 'Monde' : AF.pays} · ${P.lab}.</p>
-      ${dspInline()}
       <div class="grid g-main">
         <div class="card hov rv">
           <div class="kicker">MOMENTUM · ${leadSeries.labels.length} ${AF.periode === '1 sem' ? 'JOURS' : 'SEMAINES'} · ${t0.titre.toUpperCase()}</div>
@@ -2078,7 +2064,7 @@ function vArtiste(id){
       </div>
     </div>
 
-    <div id="s-charts" style="scroll-margin-top:130px;margin-top:56px">
+    <div id="s-charts" style="margin-top:56px">
       <h2 class="h-sect rv">Classements<span style="color:var(--accent)">.</span> <small>top albums jeudi · top titres vendredi · S${SEMAINE.num}</small></h2>
       ${(() => { const es = chartEntries(a.id); return es.length ? `
       <div class="ch-tbl" style="margin-top:14px">
@@ -2093,7 +2079,7 @@ function vArtiste(id){
       <div class="note-line"><a href="#/classements" style="font-weight:700">Voir tous les classements ↗</a>&nbsp; Source SNEP · les charts ne dépendent pas des filtres DSP.</div>` : '<div class="note-line">Aucune entrée dans les tops de la semaine.</div>'; })()}
     </div>
 
-    <div id="s-social" style="scroll-margin-top:130px;margin-top:56px">
+    <div id="s-social" style="margin-top:56px">
       <h2 class="h-sect rv">Social<span style="color:var(--accent)">.</span> <small>une section par réseau · following · portée · engagement${AF.pays === 'Monde' ? '' : ' · ' + AF.pays}</small></h2>
       ${socialNets(a, geo, P)}
       <div class="note-line">Périmètre social : ${AF.pays === 'Monde' ? 'monde' : 'part ' + AF.pays + ' estimée (' + Math.round(geo*100) + '%)'} · le filtre DSP ne s'applique pas aux réseaux sociaux.</div>
@@ -2110,7 +2096,7 @@ function vArtiste(id){
       <div class="note-line">Social listening qualitatif (sentiment, feats) : NLP V2.</div>
     </div>
 
-    <div id="s-demo" style="scroll-margin-top:130px;margin-top:56px">
+    <div id="s-demo" style="margin-top:56px">
       <h2 class="h-sect rv">Démographie<span style="color:var(--accent)">.</span> <small>âge · genre · géographie · shifting</small></h2>
       <div class="grid g3">
         <div class="card hov rv">
@@ -2133,7 +2119,7 @@ function vArtiste(id){
     </div>
 
     <div class="grid g2" style="margin-top:56px">
-      <div id="s-physique" style="scroll-margin-top:130px">
+      <div id="s-physique">
         <h2 class="h-sect rv">Physique<span style="color:var(--accent)">.</span> <small><span class="badge b-manual">SAISIE MANUELLE</span> · ${P.lab}</small></h2>
         <div class="grid g3" style="gap:13px">
           <div class="tile rv"><div class="lab">Mise en place</div><div class="val">${a.physique.mep ? fmt(Math.round(a.physique.mep * P.mult)) : ''}</div><div class="cmp" style="color:var(--muted-foreground)">unités · ${P.lab}</div></div>
@@ -2142,7 +2128,7 @@ function vArtiste(id){
         </div>
         <div class="note-line"><a href="#/saisie" style="font-weight:700">Ouvrir la saisie ↗</a>&nbsp; Ventes physiques France · filtres DSP non applicables.</div>
       </div>
-      <div id="s-radio" style="scroll-margin-top:130px">
+      <div id="s-radio">
         <h2 class="h-sect rv">Radios<span style="color:var(--accent)">.</span> <small>airplay FR · top 5 stations · ${P.lab}</small></h2>
         ${AF.pays !== 'Monde' && AF.pays !== 'FR'
           ? `<div class="empty">Airplay suivi sur la France uniquement aucune donnée pour le périmètre ${AF.pays}.</div>`
@@ -2162,7 +2148,7 @@ function vArtiste(id){
       </div>
     </div>
 
-    <div id="s-actus" style="scroll-margin-top:130px;margin-top:56px">
+    <div id="s-actus" style="margin-top:56px">
       <h2 class="h-sect rv">Actus à venir<span style="color:var(--accent)">.</span> <small><span class="badge b-manual">SAISIE CONTINUE</span></small></h2>
       <div class="card rv" style="padding:12px 24px">
         <table class="data">
@@ -2242,7 +2228,6 @@ function vTitre(isrc){
   ${filtersBar(t.titre + ' ' + a.nom)}
 
   <section class="band"><div class="wrap">
-    ${dspInline()}
     <div class="grid g-main">
       <div style="display:grid;gap:18px">
         <div class="card hov rv">
@@ -2315,9 +2300,9 @@ function vAlertes(){
     `<div style="display:flex;gap:34px;margin-top:30px;flex-wrap:wrap">
       ${[['± 20 %','streaming hebdo'],['> ' + SEUILS.shazam + '/j','Shazam *'],['E / S','playlist édito'],['> ' + SEUILS.score,'score Spotify']].map(([v,l]) => `<div class="rv"><div style="font-size:34px;font-weight:800;letter-spacing:-.02em">${v}</div><div class="kicker" style="margin-top:6px;color:rgba(255,255,255,.5)">${l.toUpperCase()}</div></div>`).join('')}
     </div>`)}
-  <div class="filters"><div class="wrap">
+  <div class="filters page-tools" role="group" aria-label="Filtrer les alertes"><div class="wrap">
     <span class="group-label">Criticité</span>
-    ${['Toutes','risk','opp','info'].map(c => `<button class="chip chip-sm ${alertCrit===c?'active':''}" onclick="alertCrit='${c}';render()">${c === 'Toutes' ? 'Toutes' : CRIT[c].lab.charAt(0) + CRIT[c].lab.slice(1).toLowerCase() + ' (' + n(c) + ')'}</button>`).join('')}
+    ${['Toutes','risk','opp','info'].map(c => `<button class="chip chip-sm ${alertCrit===c?'active':''}" aria-pressed="${alertCrit===c}" onclick="alertCrit='${c}';render(true)">${c === 'Toutes' ? 'Toutes' : CRIT[c].lab.charAt(0) + CRIT[c].lab.slice(1).toLowerCase() + ' (' + n(c) + ')'}</button>`).join('')}
     <div class="right" style="margin-left:auto">${syncHtml}<button class="btn btn-dark btn-sm" onclick="openExport('Digest alertes S${SEMAINE.num}')">Exporter le digest <span class="ar">↗</span></button></div>
   </div></div>
   <section class="band"><div class="wrap">
@@ -2416,8 +2401,8 @@ function saiParse(txt){
 function saiSetText(v){ saiText = v; }
 function saiExample(txt){ saiText = txt; saiFocus = true; saiAdd(); }
 function saiPrefill(nom){
-  saisieTab = 'physique';
-  saiText = `Mise en place · ${nom} · S${SEMAINE.num} : `;
+  const type = saisieTab === 'actus' ? 'Interview' : 'Mise en place';
+  saiText = `${type} · ${nom} · S${SEMAINE.num} : `;
   saiFocus = true; PROP = null; DUP = null; render();
 }
 function saiAdd(){
@@ -2447,6 +2432,11 @@ function saiCsv(name = 'fnac_s31.csv'){
     { artiste:'Krisy', type:'Magasins', ref:'FNAC (national)', qty:620, sem:'S31', sel:true, ok:true },
     { artiste:'', raw:'Louane', type:'Magasins', ref:'FNAC (national)', qty:990, sem:'S31', sel:false, ok:false },
   ]};
+  if (currentLabel) PROP.rows.forEach(row => {
+    if (row.artiste && !ARTISTS.some(a => a.nom === row.artiste)){
+      row.raw = row.artiste; row.artiste = ''; row.ok = false; row.sel = false;
+    }
+  });
   DUP = null; render();
   setTimeout(() => { const el = $('#prop-card'); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 60);
 }
@@ -2639,9 +2629,9 @@ function vSaisie(){
   <section class="sai-band"><div class="wrap">
     <div class="kicker"><span class="dot"></span>DONNÉES NON-API SAISIE MANUELLE</div>
   </div></section>
-  <div class="sai-tools"><div class="wrap">
-    <button class="chip ${saisieTab==='physique'?'active':''}" onclick="saisieTab='physique';PROP=null;DUP=null;editIdx=-1;render()">Ventes physiques · hebdo</button>
-    <button class="chip ${saisieTab==='actus'?'active':''}" onclick="saisieTab='actus';PROP=null;DUP=null;editIdx=-1;render()">Actus à venir · continu</button>
+  <div class="sai-tools page-tools"><div class="wrap">
+    <a class="chip ${saisieTab==='physique'?'active':''}" href="#/saisie/physique">Ventes physiques · hebdo</a>
+    <a class="chip ${saisieTab==='actus'?'active':''}" href="#/saisie/actus">Actus à venir · continu</a>
     <div class="right">${syncHtml}</div>
   </div></div>
   <section class="band"><div class="wrap">
@@ -2718,7 +2708,12 @@ function observeSpy(){
   if (!links.length) return;
   spyObs = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting) {
-      links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+      links.forEach(link => {
+        const active = link.hash === '#' + e.target.id;
+        link.classList.toggle('on',active);
+        if (active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
     }});
   }, {rootMargin:'-30% 0px -60% 0px'});
   SECTIONS.forEach(([id2]) => { const el = document.getElementById('s-' + id2); if (el) spyObs.observe(el); });
@@ -2730,30 +2725,11 @@ function micLogin(ev){
   if (ev) ev.preventDefault();
   try { sessionStorage.setItem('mic_auth','1'); } catch(e){}
   micAuth = true;
-  location.hash = '#/home';
+  if (!location.hash.startsWith('#/') || location.hash === '#/intro') location.hash = '#/home';
   render();
   if (typeof toast === 'function') toast('Bienvenue sur #MIC mock');
   return false;
 }
-function profToggle(ev){
-  if (ev) ev.stopPropagation();
-  const m = document.getElementById('prof-menu'), a = document.getElementById('prof-av');
-  if (!m) return;
-  const on = m.classList.toggle('show');
-  if (a) a.classList.toggle('on', on);
-}
-function profClose(){
-  const m = document.getElementById('prof-menu'), a = document.getElementById('prof-av');
-  if (m) m.classList.remove('show');
-  if (a) a.classList.remove('on');
-}
-function profAct(label){
-  profClose();
-  toast(`<b>${label}</b>&nbsp; disponible prochainement`);
-}
-document.addEventListener('click', e => { if (!e.target.closest('.prof')) profClose(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') profClose(); });
-
 function micLogout(){
 
   try { sessionStorage.removeItem('mic_auth'); } catch(e){}
@@ -2773,7 +2749,7 @@ function vIntro(){
       <div class="intro-card">
         <a class="intro-logo" href="#/intro"><img src="/__l5e/assets-v1/edc626b7-3a66-45a2-946d-aedc2393da1e/MIC_LOGO.svg" alt="MIC"></a>
         <h1>Music Industry Copilot</h1>
-        <p class="sub">Streaming, Shazam, alertes et saisies, toute la donnée du roster 6&amp;7 en un seul endroit.</p>
+        <p class="sub">Streaming, Shazam, alertes et saisies, toute la donnée des labels 6&amp;7 et Syndicate Records en un seul endroit.</p>
         <form class="intro-form" onsubmit="return micLogin(event)">
           <input type="email" placeholder="Adresse e-mail" value="margot.charrie@6et7.fr" autocomplete="email">
           <input type="password" placeholder="Mot de passe" value="••••••••" autocomplete="current-password">
@@ -2781,26 +2757,192 @@ function vIntro(){
         </form>
         <button class="intro-alt" onclick="micLogin()">Continuer en mode démo →</button>
       </div>
-      <div class="intro-mention"><b>#MIC mock</b> Music Industry Copilot · pour le label 6&amp;7</div>
+      <div class="intro-mention"><b>#MIC mock</b> Music Industry Copilot · pour 6&amp;7 et Syndicate Records</div>
     </div>
   </section>`;
 }
-function render(){
-  const nOpen = ALERTES.filter(al => !alertDone[al.id]).length;
-  $('#nav-alert-count').textContent = nOpen;
-  document.querySelectorAll('[data-alert-count]').forEach(el => el.textContent = nOpen || '');
+/* One suite navigation tree serves the fixed desktop dock and the mobile dialog. */
+const micDock = $('#mic-dock');
+const micDrawer = $('#mic-drawer');
+const micNav = $('#mic-navigation');
+const micWide = matchMedia('(min-width: 840px)');
+const micAutoCompact = matchMedia('(max-width: 1359.98px)');
+const micPrefKey = 'mic.navigation.sidebar';
+const micToastHost = $('#toast').parentElement;
+let micPreference = null;
+let micDrawerDestination = false;
+try { micPreference = localStorage.getItem(micPrefKey); } catch {}
+
+function micSetWidth(){
+  const compact = micPreference === 'compact' || (micPreference !== 'expanded' && micAutoCompact.matches);
+  document.documentElement.toggleAttribute('data-mic-compact', compact && micWide.matches);
+  micDock.dataset.sidebar = !micWide.matches ? 'expanded' : micPreference === 'compact' ? 'collapsed' : micPreference || 'automatic';
+  const toggle = $('#mic-toggle');
+  toggle.setAttribute('aria-expanded', String(!compact));
+  toggle.setAttribute('aria-label', compact ? 'Déplier le menu' : 'Replier le menu');
+  micNav.querySelectorAll('[data-width]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.width === (micPreference || 'auto'))));
+  micHideTip();
+}
+function micSaveWidth(value){
+  micPreference = value === 'auto' ? null : value;
+  try { if (micPreference) localStorage.setItem(micPrefKey,micPreference); else localStorage.removeItem(micPrefKey); } catch {}
+  micSetWidth();
+}
+function micToggleWidth(){
+  micCloseMenus();
+  micSaveWidth(document.documentElement.hasAttribute('data-mic-compact') ? 'expanded' : 'compact');
+}
+function syncMicLabel(route, param){
+  const url = new URL(location.href);
+  let key = url.searchParams.get('label');
+  let label = Object.hasOwn(LABELS, key) ? LABELS[key] : null;
+  if (label && (route === 'artiste' || route === 'titre')){
+    const owner = ARTIST_CATALOG.find(a => route === 'artiste' ? a.id === param : a.titres.some(t => t.isrc === param));
+    if (owner && owner.label !== label.artistLabel){
+      key = Object.keys(LABELS).find(k => LABELS[k].artistLabel === owner.label);
+      label = LABELS[key]; url.searchParams.set('label', key); history.replaceState(history.state,'',url);
+    }
+  }
+  if (label !== currentLabel){
+    currentLabel = label;
+    ARTISTS = label ? ARTIST_CATALOG.filter(a => a.label === label.artistLabel) : ARTIST_CATALOG;
+    ALERTES = label ? ALL_ALERTS.filter(al => artist(al.artiste)) : ALL_ALERTS;
+    rosterQuery = ''; spotId = null; askState = null;
+    PROP = null; DUP = null; editIdx = -1; panelOpen = false; saiText = '';
+  }
+  const name = label?.name || 'Tous les labels';
+  const trigger = $('#mic-workspace');
+  trigger.setAttribute('aria-label','Espace de travail : ' + name);
+  trigger.dataset.hint = name;
+  trigger.querySelector('strong').textContent = name;
+  trigger.querySelector('.cv-workspace-tile').textContent = label?.mark || 'MIC';
+  micNav.querySelectorAll('[data-label]').forEach(el => {
+    const selected = el.dataset.label === (label ? key : 'all');
+    if (el.matches('button')) el.setAttribute('aria-pressed',String(selected));
+    else if (selected) el.setAttribute('aria-current','true');
+    else el.removeAttribute('aria-current');
+  });
+}
+function micSyncNavigation(route, param){
+  const detail = route === 'titre' || route === 'artiste';
+  const key = route === 'saisie' ? saisieTab : (detail ? 'artistes' : route);
+  const page = micNav.querySelectorAll('[data-page]');
+  const active = [...page].find(el => el.dataset.page === key) || micNav.querySelector('[data-page="artistes"]');
+  page.forEach(el => {
+    if (el === active) el.setAttribute('aria-current', detail ? 'location' : 'page'); else el.removeAttribute('aria-current');
+  });
+  const count = ALERTES.filter(a => !alertDone[a.id]).length;
+  $('#mic-alerts').textContent = count || '';
+  $('#mic-alert-badge').hidden = !count;
+  micNav.querySelector('[data-page="alertes"]').setAttribute('aria-description', `${count} alertes ouvertes`);
+  const track = route === 'titre' ? findTitre(param) : null;
+  const title = track?.t.titre || (route === 'artiste' && artist(param)?.nom) || active.getAttribute('aria-label');
+  document.title = title + ' · MIC';
+}
+
+function micOpenDrawer(){
+  if (micWide.matches || micDrawer.open) return;
+  micCloseMenus(); micDrawerDestination = false;
+  micDrawer.append(micNav, $('#toast')); micDrawer.showModal();
+  $('#mic-open').setAttribute('aria-expanded','true'); $('#mic-close').focus();
+}
+function micCloseDrawer(destination = false){
+  if (!micDrawer.open) return;
+  micDrawerDestination = destination; micCloseMenus(); micDrawer.close();
+}
+micDrawer.addEventListener('close', () => {
+  micCloseMenus(); micDock.prepend(micNav); micToastHost.append($('#toast'));
+  $('#mic-open').setAttribute('aria-expanded','false');
+  if (!micWide.matches) (micDrawerDestination ? $('#app') : $('#mic-open')).focus({preventScroll:true});
+});
+micDrawer.addEventListener('click', e => { if (e.target === micDrawer) micCloseDrawer(); });
+function micCloseMenus(){micNav.querySelectorAll(':popover-open').forEach(el=>el.hidePopover());}
+function micPlaceMenu(menu, trigger){
+  const r = trigger.getBoundingClientRect();
+  const alignBelow = trigger.id === 'mic-workspace' && !document.documentElement.hasAttribute('data-mic-compact');
+  const x = alignBelow ? r.left : r.right + 8;
+  const y = alignBelow ? r.bottom + 5 : r.top;
+  menu.style.left = `${Math.max(8,Math.min(x,innerWidth-menu.offsetWidth-8))}px`;
+  menu.style.top = `${Math.max(8,Math.min(y,innerHeight-menu.offsetHeight-8))}px`;
+}
+micNav.querySelectorAll('[popovertarget]').forEach(trigger => {
+  const menu = trigger.popoverTargetElement;
+  menu.addEventListener('toggle', () => {
+    const open = menu.matches(':popover-open');
+    trigger.setAttribute('aria-expanded', String(open));
+    if (open){ micHideTip(); micPlaceMenu(menu,trigger); }
+  });
+});
+micNav.addEventListener('click', e => {
+  const control = e.target.closest('a,button');
+  if (!control || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  if (control.dataset.label){
+    e.preventDefault();
+    const url = new URL(location.href);
+    if (control.dataset.label === 'all') url.searchParams.delete('label');
+    else url.searchParams.set('label', control.dataset.label);
+    url.hash = '/artistes';
+    if (url.href !== location.href) history.pushState(history.state,'',url);
+    micCloseMenus(); micHideTip(); micCloseDrawer(true); render(); return;
+  }
+  if (control.dataset.message){e.preventDefault(); micHideTip(); toast(control.dataset.message); return;}
+  if (control.hasAttribute('data-dismiss') || control.dataset.width){
+    if (control.dataset.width) micSaveWidth(control.dataset.width);
+    micCloseMenus(); return;
+  }
+  if (control.dataset.action === 'logout'){ micCloseMenus(); micCloseDrawer(); micLogout(); return; }
+  if (control.dataset.action === 'search'){ micCloseMenus(); micCloseDrawer(); openSearch(); return; }
+  if (control.matches('a[href^="#/"]')){ micCloseMenus(); micHideTip(); micCloseDrawer(true); }
+});
+function micHideTip(){ $('#mic-tip').hidden = true; }
+function micShowTip(e){
+  const el = e.target.closest('[data-hint]');
+  if (!el || !micWide.matches || micNav.querySelector(':popover-open')) return;
+  if (el.dataset.hintKind === 'side' && !document.documentElement.hasAttribute('data-mic-compact')) return;
+  const tip = $('#mic-tip'), box = el.getBoundingClientRect();
+  tip.textContent=el.dataset.hint; tip.style.left=`${Math.round(box.right+10)}px`; tip.style.top=`${Math.round(box.top+box.height/2)}px`; tip.hidden=false;
+}
+micNav.addEventListener('pointerover',micShowTip); micNav.addEventListener('focusin',micShowTip);
+micNav.addEventListener('pointerout',micHideTip); micNav.addEventListener('focusout',micHideTip);
+micWide.addEventListener('change', () => { if (micWide.matches) micCloseDrawer(); micCloseMenus(); micSetWidth(); });
+micAutoCompact.addEventListener('change',micSetWidth);
+window.addEventListener('resize',()=>{micNav.querySelectorAll(':popover-open').forEach(menu=>micPlaceMenu(menu,micNav.querySelector(`[popovertarget="${menu.id}"]`)));});
+window.addEventListener('storage', e => {if (e.key === micPrefKey || e.key === null){micPreference=e.newValue; micSetWidth();}});
+micSetWidth();
+
+const toolsSize = new ResizeObserver(entries => {
+  const toolbar = entries[0].target;
+  if (toolbar.isConnected) $('#app').style.setProperty('--tools-height', toolbar.offsetHeight + 'px');
+});
+function render(keepScroll = false){
   const h = location.hash || '#/home';
   const [, route, param, anchor] = h.split('/');
   const app = $('#app');
-  document.querySelectorAll('nav.main a, .tabbar a').forEach(a => a.classList.toggle('active',
-    a.dataset.r === route || (a.dataset.r === 'artistes' && (route === 'artiste' || route === 'titre'))));
+  const scrollY = keepScroll ? window.scrollY : 0;
+  const lanes = () => [...app.querySelectorAll('.page-tools .wrap')];
+  const laneOffsets = keepScroll ? lanes().map(el => el.scrollLeft) : [];
+  const previousControl = keepScroll && document.activeElement?.closest('.page-tools')
+    ? document.activeElement.getAttribute('onclick') : null;
+  toolsSize.disconnect();
   if (route === 'intro' || !micAuth) {
+    micCloseDrawer(); micCloseMenus(); micHideTip();
+    document.body.classList.remove('mic-ready');
     document.body.classList.add('intro-mode');
+    document.title = 'Connexion · MIC';
     app.innerHTML = vIntro();
     window.scrollTo(0,0);
     return;
   }
   document.body.classList.remove('intro-mode');
+  document.body.classList.add('mic-ready');
+  if (route === 'saisie'){
+    const next = param === 'actus' ? 'actus' : 'physique';
+    if (saisieTab !== next){
+      saisieTab = next; PROP = null; DUP = null; panelOpen = false; editIdx = -1; saiText = '';
+    }
+  }
+  syncMicLabel(route, param);
+  micSyncNavigation(route, param);
   if (route === 'home') app.innerHTML = vHome();
   else if (route === 'artiste' && param) app.innerHTML = vArtiste(param);
   else if (route === 'titre' && param) app.innerHTML = vTitre(param);
@@ -2813,7 +2955,17 @@ function render(){
     if (el) el.scrollIntoView({behavior:'smooth', block:'center'});
   });
 
-  window.scrollTo(0, 0);
+  const toolbar = app.querySelector('.page-tools');
+  if (toolbar){
+    app.style.setProperty('--tools-height', toolbar.offsetHeight + 'px');
+    toolsSize.observe(toolbar);
+  }
+  window.scrollTo({top:scrollY,behavior:'instant'});
+  if (keepScroll){
+    lanes().forEach((el,i) => { el.scrollLeft = laneOffsets[i] || 0; });
+    const control = [...app.querySelectorAll('.page-tools button[onclick]')].find(el => el.getAttribute('onclick') === previousControl);
+    control?.focus({preventScroll:true});
+  }
   observeRv();
   observeSpy();
   if (anchor) requestAnimationFrame(() => {
@@ -2821,7 +2973,10 @@ function render(){
     if (el) { document.querySelectorAll('.rv:not(.in)').forEach(n => n.classList.add('in')); el.scrollIntoView({behavior:'smooth', block:'start'}); }
   });
 }
-window.addEventListener('hashchange', render);
+window.addEventListener('popstate', e => {
+  if ((new URL(location.href).searchParams.get('label') || '') !== (Object.keys(LABELS).find(key=>LABELS[key] === currentLabel) || '')) render();
+});
+window.addEventListener('hashchange', () => { micCloseDrawer(true); micCloseMenus(); micHideTip(); render(); });
 render();
 </script>
 </body>

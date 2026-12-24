@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import suiteNavigationCss from "@/prototype/suite-navigation.css?raw";
 import rawHtml from "@/prototype/np.html?raw";
 
 const styleMatch = rawHtml.match(/<style>([\s\S]*?)<\/style>/);
@@ -51,7 +52,7 @@ function PrototypePage() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: PROTO_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: suiteNavigationCss + "\n" + PROTO_CSS }} />
       <div className="np-proto" dangerouslySetInnerHTML={{ __html: PROTO_BODY }} />
     </>
   );

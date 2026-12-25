@@ -668,9 +668,22 @@ function icon(name){
  };
  return `<svg class="lucide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 }
-function pageHead(title,detail,actions='',image=''){
- return `<header class="page-head"><div class="page-identity">${image}<div><p>${detail}</p><h1 class="page-title">${title}</h1></div></div>
-   ${actions?`<div class="actions">${actions}</div>`:''}</header>`;
+// Each artist has a dedicated colour. Keep it local to the hero, independent of the app theme.
+function hero({title, detail, lead, actions, art, accent='#C8102E', variant='cover', extra=''}){
+ const cover = art && `<div class="ph hero-art" style="--acc:${accent}">
+    <img src="${art.src}" alt="" fetchpriority="high" onerror="this.remove()">
+    <span class="track-chip">${art.caption}</span>
+   </div>`;
+ return `<header class="page-head mic-hero hero-${variant}" style="--hero-color:${accent}">
+   <div class="hero-copy">
+     <div class="hero-meta">${detail}</div>
+     <h1 class="page-title">${title}</h1>
+     ${lead?`<p class="hero-lead">${lead}</p>`:''}
+     ${actions?`<div class="actions">${actions}</div>`:''}
+   </div>
+   ${art?.href?`<a href="${art.href}" aria-label="${safe(art.caption)}">${cover}</a>`:cover||''}
+   ${extra}
+ </header>`;
 }
 
 const alertsOf = id => ALERTES.filter(al => al.artiste === id && !alertDone[al.id]);
@@ -781,9 +794,15 @@ function labelHero(){
   const lis = ARTISTS.reduce((s,a) => s + a.listeners, 0);
   const shaz = ARTISTS.reduce((s,a) => s + shazamOf(a), 0);
   const soc = ARTISTS.reduce((s,a) => s + a.social.fb + a.social.ig + a.social.tt, 0);
-  return `${pageHead('Artistes', `${ARTISTS.length} artistes · Semaine ${SEMAINE.num}`,
-      `<a class="btn btn-outline" href="#/alertes">${icon('bell')} ${ALERTES.length} alertes</a>
-        <button class="btn btn-dark" onclick="openExport('Synthèse roster S${SEMAINE.num}','roster')">${icon('download')} Exporter la synthèse</button>`)}
+  const first = ranked()[0];
+  return `${hero({
+    title:'Artistes',
+    detail:`${currentLabel?.name || 'Tous les labels'} · ${ARTISTS.length} artistes · Semaine ${SEMAINE.num}`,
+    lead:`Classement des albums et des artistes du ${SEMAINE.du} au ${SEMAINE.au}.`,
+    art:{src:IMGS[first.id], caption:`N° 1 · ${first.nom}`, href:'#/artiste/'+first.id},
+    actions:`<button class="btn btn-dark" onclick="openExport('Synthèse roster S${SEMAINE.num}','roster')">${icon('download')} Exporter la synthèse</button>
+      <a class="btn btn-outline" href="#/alertes">${icon('bell')} ${ALERTES.length} alertes</a>`
+  })}
   ${labelKpis(tot, dLab, lis, shaz, soc)}
   <div class="lab-filters page-tools"><div class="wrap">
     <div class="right" style="width:100%">
@@ -850,9 +869,14 @@ function vClassements(){
   const strm = mT.reduce((s,i) => s + i.val, 0);
   const bestA = mA.sort((x,y) => x.pos - y.pos)[0], bestT = mT.sort((x,y) => x.pos - y.pos)[0];
   return `
-  ${pageHead('Classements',`Albums du jeudi et titres du vendredi · Semaine ${SEMAINE.num}`,
-    `<a class="btn btn-outline" href="#/artistes">Voir les artistes</a>
-    <button class="btn btn-dark" onclick="openExport('Classements S${SEMAINE.num}','roster')">${icon('download')} Exporter les tops</button>`)}
+  ${hero({
+    title:'Classements',
+    detail:`${currentLabel?.name || 'Tous les labels'} · Semaine ${SEMAINE.num}`,
+    lead:'Les ventes d’albums du jeudi et les écoutes des titres du vendredi.',
+    art:{src:IMGS[bestT.id], caption:`#${bestT.pos} · ${bestT.titre}`, href:bestT.isrc?'#/titre/'+bestT.isrc:'#/artiste/'+bestT.id},
+    actions:`<button class="btn btn-dark" onclick="openExport('Classements S${SEMAINE.num}','roster')">${icon('download')} Exporter les tops</button>
+      <a class="btn btn-outline" href="#/artistes">Voir les artistes</a>`
+  })}
   <div class="kpi-float"><div class="kpi-band">
     <div class="kpi rv"><div class="lab">Top albums · ${A.jour.toLowerCase()}</div><div class="val">#${bestA.pos} <span class="cmp" style="color:var(--muted-foreground)">${bestA.artiste}</span></div></div>
     <div class="kpi rv"><div class="lab">Top titres · ${T.jour.toLowerCase()}</div><div class="val">#${bestT.pos} <span class="cmp" style="color:var(--muted-foreground)">${bestT.titre}</span></div></div>
@@ -1070,11 +1094,14 @@ function vArtiste(id){
   })();
 
   return `
-  ${pageHead(a.nom, `<a href="#/artistes">Artistes</a> / ${a.label} · ${a.genre} · ${a.ville}`,
-    `<a class="btn btn-outline" href="#/alertes">${icon('bell')} ${alertsA.length} alerte${alertsA.length>1?'s':''}</a>
-      <button class="btn btn-dark" onclick="openExport('Dashboard ${a.nom}','artiste','${a.id}')">${icon('download')} Exporter la synthèse</button>`,
-      ph(IMGS[a.id],a.accent,'identity-art'))}
-  <p class="bio muted">${a.bio}${a.special?' · '+a.special:''}</p>
+  ${hero({
+    title:a.nom, accent:a.accent,
+    detail:`<a href="#/artistes">← Artistes</a> · ${a.label} · ${a.genre} · ${a.ville}`,
+    lead:a.bio+(a.special?' · '+a.special:''),
+    art:{src:IMGS[a.id],caption:t0.titre,href:'#/titre/'+t0.isrc},
+    actions:`<button class="btn btn-dark" onclick="openExport('Dashboard ${a.nom}','artiste','${a.id}')">${icon('download')} Exporter la synthèse</button>
+      <a class="btn btn-outline" href="#/alertes">${icon('bell')} ${alertsA.length} alerte${alertsA.length>1?'s':''}</a>`
+  })}
   <div class="kpi-band kpi-float">
     <div class="kpi rv"><div class="lab">Streams ${P.lab}${AF.dsp === 'Tous' ? '' : ' · ' + AF.dsp}${AF.pays === 'Monde' ? '' : ' · ' + AF.pays}</div><div class="val">${fmt(artistSeries.total)} <span class="cmp">${deltaHtml(artistPeriodDelta)}</span></div></div>
     <div class="kpi rv"><div class="lab">Auditeurs · ${AUD.lab}${AF.pays === 'Monde' ? ' · Monde' : ' - ' + AF.pays.toUpperCase()}</div><div class="val">${fmt(AUD.val)} <span class="cmp">${deltaHtml(AUD.delta)}</span>${AUD.est ? '<span class="cmp" style="color:var(--muted-foreground)"> est.</span>' : ''}</div></div>
@@ -1285,10 +1312,14 @@ function vTitre(isrc){
   const shazAlert = sj > SEUILS.shazam;
   const plList = t.playlists.filter(([p,dsp]) => AF.dsp === 'Tous' || (dsp + '').toLowerCase().includes(AF.dsp.toLowerCase()));
   return `
-  ${pageHead(t.titre, `<a href="#/artiste/${a.id}">${a.nom}</a> / ${t.projet} · ${t.sortie}`,
-    `${alerte?'<span class="pill">Alerte ± 20 %</span>':''}
-    <button class="btn btn-dark" onclick="openExport('Synthèse ${a.nom}','artiste','${a.id}')">${icon('download')} Exporter</button>`, ph(U(TIMGS[t.isrc]||''),a.accent,'identity-art'))}
-  <p class="bio muted">ISRC ${t.isrc} · UPC ${t.upc}</p>
+  ${hero({
+    title:t.titre, accent:a.accent,
+    detail:`<a href="#/artiste/${a.id}">← ${a.nom}</a> · ${t.projet} · ${t.sortie}`,
+    lead:`ISRC ${t.isrc} · UPC ${t.upc}`,
+    art:{src:TIMGS[t.isrc]?U(TIMGS[t.isrc]):IMGS[a.id],caption:a.nom,href:'#/artiste/'+a.id},
+    actions:`<button class="btn btn-dark" onclick="openExport('Synthèse ${a.nom}','artiste','${a.id}')">${icon('download')} Exporter</button>
+      ${alerte?`<a class="btn btn-outline" href="#/alertes">${icon('bell')} Alerte ± ${SEUILS.streaming} %</a>`:''}`
+  })}
 
   <div class="kpi-band kpi-float">
     <div class="kpi rv"><div class="lab">Streams ${P.lab}${AF.dsp === 'Tous' ? '' : ' · ' + AF.dsp}${AF.pays === 'Monde' ? '' : ' · ' + AF.pays}</div><div class="val">${fmt(SERIES.total)} <span class="cmp">${deltaHtml(PERIOD_DELTA)}</span></div></div>
@@ -1375,8 +1406,17 @@ function vAlertes(){
  const count = k=>ALERTES.filter(al=>k==='Toutes'||critOf(al)===k).length;
  const pending=ALERTES.filter(al=>!alertDone[al.id]).length;
  const stats=[['Toutes','Toutes'],['risk','À traiter'],['opp','Opportunités'],['info','Infos']];
- return `${pageHead('Alertes',`Semaine ${SEMAINE.num} · ${SEMAINE.du} – ${SEMAINE.au}`,
-   `<button class="btn btn-dark" onclick="openExport('Digest alertes S${SEMAINE.num}','alerts')">${icon('download')} Exporter le digest</button>`)}
+ const rules = [
+   ['Streaming hebdo', `± ${SEUILS.streaming} %`], ['Shazam', `> ${SEUILS.shazam} / j`],
+   ['Playlist édito','Entrée / Sortie'], ['Score Spotify',`> ${SEUILS.score}`]
+ ];
+ return `${hero({
+   title:'Alertes',variant:'signals',
+   detail:`Semaine ${SEMAINE.num} · ${SEMAINE.du} – ${SEMAINE.au}`,
+   actions:`<button class="btn btn-dark" onclick="openExport('Digest alertes S${SEMAINE.num}','alerts')">${icon('download')} Exporter le digest</button>`,
+   extra:`<dl class="hero-rules" aria-label="Seuils de détection">${rules.map(([label,value])=>
+      `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
+ })}
  <div class="alert-controls">
    <label class="search-field">${icon('search')}<input id="alert-search" type="search" aria-label="Rechercher une alerte" placeholder="Rechercher" value="${safe(alertQuery)}" oninput="alertQuery=this.value;$('#signals').innerHTML=alertList()"><kbd>/</kbd></label>
    <button class="btn btn-outline" aria-pressed="${openOnly}" onclick="openOnly=!openOnly;render(true)">${icon('bell')} Non traitées (${pending})</button>
@@ -1704,7 +1744,8 @@ function vSaisie(){
     ? ['FNAC 2 300 ventes Frerot S31','Hina D2C 340 unités','Interview Zazie TMC 04/08']
     : ['Interview Zazie TMC 04/08','Campagne pub Hina 8 000 € S31','Sortie prévue EP Hina 18/09/2026'];
   return `
-  ${pageHead(saisieTab==='physique'?'Ventes physiques':'Actualités',`Saisie manuelle · Semaine ${SEMAINE.num}`)}
+  ${hero({title:saisieTab==='physique'?'Ventes physiques':'Actualités', variant:'short',
+      detail:`Saisie manuelle · Semaine ${SEMAINE.num}`})}
   <div class="sai-tools page-tools"><div class="wrap">
     <a class="chip ${saisieTab==='physique'?'active':''}" href="#/saisie/physique">Ventes physiques</a>
     <a class="chip ${saisieTab==='actus'?'active':''}" href="#/saisie/actus">Actualités</a>

@@ -11,9 +11,6 @@ import {
   Settings2,
   Bell,
   Menu,
-  Layers,
-  ChevronDown,
-  Check,
   Moon,
   Sun,
   ArrowUpRight,
@@ -26,17 +23,10 @@ import {
   Music2,
   MessageCircle,
   LogOut,
-  Database,
 } from "lucide-react";
 import { Tip, Modal } from "./Kit";
 import { TooltipProvider } from "./ui/tooltip";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "./ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "./ui/dropdown-menu";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import dashboard from "@/prototype/np.html?raw";
@@ -194,7 +184,6 @@ export default function MicShell() {
   const [seen, setSeen] = useLocal<string[]>("seen", []);
   const [drawer, setDrawer] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
-  const [popover, setPopover] = useState(false);
   const [query, setQuery] = useState("");
   const [notice, notify] = useState("");
   const last = useRef<Partial<Record<Space, string>>>({});
@@ -213,7 +202,6 @@ export default function MicShell() {
   function navigate(to: Space, key?: string) {
     close();
     setDrawer(false);
-    setPopover(false);
     window.micDashboard?.navigate(to, key ?? last.current[to] ?? page);
   }
   function go(key: string) {
@@ -239,7 +227,6 @@ export default function MicShell() {
     }
     function dismiss() {
       close();
-      setPopover(false);
       setDrawer(false);
     }
     window.addEventListener("mic:view", update);
@@ -277,7 +264,6 @@ export default function MicShell() {
       const k = e.key.toLowerCase();
       if (k === "k") {
         e.preventDefault();
-        setPopover(false);
         open("search");
       }
       if (k === "b") {
@@ -354,6 +340,33 @@ export default function MicShell() {
             );
           })}
           <div className="flex-1" />
+          <Tip side="right" text={starred ? "Retirer des favoris" : "Ajouter aux favoris"}>
+            <button
+              aria-pressed={starred}
+              aria-label={starred ? "Retirer des favoris" : "Ajouter aux favoris"}
+              className="app-icon favourite"
+              onClick={() => {
+                setFavs(
+                  starred
+                    ? favs.filter((f) => f.path !== path)
+                    : [...favs, { path, title, key: view.key, id }],
+                );
+                notify(starred ? "Favori retiré" : title + " ajouté aux favoris");
+              }}
+            >
+              <Star fill={starred ? "currentColor" : "none"} size={19} />
+            </button>
+          </Tip>
+          <Tip side="right" text={theme === "dark" ? "Mode clair" : "Mode sombre"}>
+            <button
+              type="button"
+              className="app-icon switch-mode"
+              aria-label={theme === "dark" ? "Mode clair" : "Mode sombre"}
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            >
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
+          </Tip>
           <Tip side="right" text="Guide de style">
             <button
               aria-label="Guide de style"
@@ -370,7 +383,7 @@ export default function MicShell() {
               <Monogram />
               <span className="flex-1 text-left">
                 <b>{org}</b>
-                <small>{"Espace équipe"}</small>
+                <small>{id === "all" ? "Espace équipe" : app.name}</small>
               </span>
               <ChevronsUpDown size={16} />
             </button>
@@ -540,73 +553,14 @@ export default function MicShell() {
         </Dialog>
         <div className="work">
           {view.auth && (
-            <header className="appbar">
-              <button
-                className="icon-btn drawer-trigger"
-                aria-label="Ouvrir le menu"
-                onClick={() => setDrawer(true)}
-              >
-                <Menu size={21} />
-              </button>
-              <DropdownMenu open={popover} onOpenChange={setPopover}>
-                <DropdownMenuTrigger asChild>
-                  <button className="crumb">
-                    <Layers size={18} />
-                    <span className="truncate">{app.name}</span>
-                    <ChevronDown size={15} />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="min-w-56">
-                  {ids.map((k, i) => (
-                    <DropdownMenuItem key={k} onSelect={() => navigate(k, page)}>
-                      {i ? (
-                        <i className="microdot" style={{ color: tint[i - 1] }} />
-                      ) : (
-                        <Layers size={16} />
-                      )}
-                      {modules[k].name}
-                      {k === id && <Check className="ml-auto" />}
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <Tip text={starred ? "Retirer des favoris" : "Ajouter aux favoris"}>
-                <button
-                  aria-pressed={starred}
-                  aria-label={starred ? "Retirer des favoris" : "Ajouter aux favoris"}
-                  className="icon-btn favourite"
-                  onClick={() => {
-                    setFavs(
-                      starred
-                        ? favs.filter((f) => f.path !== path)
-                        : [...favs, { path, title, key: view.key, id }],
-                    );
-                    notify(starred ? "Favori retiré" : title + " ajouté aux favoris");
-                  }}
-                >
-                  <Star fill={starred ? "currentColor" : "none"} size={19} />
-                </button>
-              </Tip>
-              <div className="flex-1" />
-              <Tip text="Rechercher · ⌘ K">
-                <button
-                  className="icon-btn quick-trigger"
-                  aria-label="Rechercher dans MIC"
-                  onClick={() => open("search")}
-                >
-                  <Search size={18} />
-                </button>
-              </Tip>
-
-              <span className="sync-label">
-                <Database size={15} />
-                <span>Données de démo</span>
-              </span>
-              <button className="crew" onClick={() => open("team")} aria-label="Voir l’équipe">
-                <Avatar name={user.label} size={30} />
-              </button>
-              {themeButtons()}
-            </header>
+            <button
+              className="drawer-trigger"
+              aria-label="Ouvrir le menu"
+              aria-expanded={drawer}
+              onClick={() => setDrawer(true)}
+            >
+              <Menu size={21} />
+            </button>
           )}
           {!view.auth && <div className="guest-switch">{themeButtons()}</div>}
           <main className="canvas" aria-label={app.name}>
@@ -758,7 +712,11 @@ export default function MicShell() {
           </Modal>
         )}
         {panel === "settings" && (
-          <Modal title="Réglages" subtitle="Préférences de cet appareil" close={close}>
+          <Modal
+            title="Réglages"
+            subtitle="Données de démo · Préférences de cet appareil"
+            close={close}
+          >
             <div className="flex flex-wrap gap-3 items-center justify-between">
               <b>Apparence</b>
               {themeButtons()}

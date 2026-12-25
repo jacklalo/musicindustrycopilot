@@ -73,18 +73,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "#NP Pilotage — Dashboard Artiste" },
-      { name: "description", content: "Artist Pulse Terminal centralizes artist performance data into a premium, cinematic dashboard." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "#NP Pilotage" },
-      { property: "og:description", content: "Artist Pulse Terminal centralizes artist performance data into a premium, cinematic dashboard." },
+      { title: "MIC · Music Industry Copilot" },
+      { name: "theme-color", content: "#171717" },
+      {
+        name: "description",
+        content: "Suivi des artistes, des titres, des classements et des alertes de la semaine.",
+      },
+      { property: "og:title", content: "MIC · Music Industry Copilot" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "#NP Pilotage" },
-      { name: "twitter:description", content: "Artist Pulse Terminal centralizes artist performance data into a premium, cinematic dashboard." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3e814043-76c4-46af-87e2-9e30588f4ac4/id-preview-75cd8887--43e7b37f-46f7-4d2a-8450-ff9f540e3c85.lovable.app-1780152285500.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3e814043-76c4-46af-87e2-9e30588f4ac4/id-preview-75cd8887--43e7b37f-46f7-4d2a-8450-ff9f540e3c85.lovable.app-1780152285500.png" },
     ],
     links: [
       {
@@ -101,9 +97,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+          if (localStorage.getItem('mic.v1.theme') === '"light"') document.documentElement.classList.remove('dark')
+        } catch {}`,
+          }}
+        />
       </head>
       <body>
         {children}
@@ -118,9 +121,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-        <Toaster position="top-center" />
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <Outlet />
+      <Toaster position="top-center" />
     </QueryClientProvider>
   );
 }

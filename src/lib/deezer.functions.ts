@@ -41,9 +41,7 @@ export const getDeezerLive = createServerFn({ method: "GET" })
 
       let topTracks: DeezerLive["topTracks"] = [];
       try {
-        const topRes = await fetch(
-          `https://api.deezer.com/artist/${artist.id}/top?limit=5`,
-        );
+        const topRes = await fetch(`https://api.deezer.com/artist/${artist.id}/top?limit=5`);
         if (topRes.ok) {
           const topJson = (await topRes.json()) as {
             data?: Array<{
